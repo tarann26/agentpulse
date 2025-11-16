@@ -9,30 +9,9 @@ import importlib
 import pytest
 from unittest.mock import MagicMock
 
-# Mock unavailable dependencies that other app modules may import,
-# so that importing app.metrics does not fail due to missing packages.
-for _mod in (
-    "flask_sqlalchemy",
-    "psycopg2",
-    "psycopg2.extras",
-    "redis",
-    "sklearn",
-    "sklearn.metrics",
-    "sklearn.metrics.pairwise",
-    "sqlalchemy",
-    "sqlalchemy.orm",
-    "sqlalchemy.ext",
-    "sqlalchemy.ext.declarative",
-    "app.config",
-    "app.cache",
-    "app.models",
-    "app.models.trace",
-    "app.api",
-    "app.api.testgen",
-    "app.services",
-):
-    if _mod not in sys.modules:
-        sys.modules[_mod] = MagicMock()
+# app/metrics.py only imports from flask, time, and prometheus_client.
+# No additional module mocking is needed. The unit conftest handles
+# SQLAlchemy mocking for Python 3.14 compatibility.
 
 
 # ---------------------------------------------------------------------------

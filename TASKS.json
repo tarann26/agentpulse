@@ -1,0 +1,125 @@
+{
+  "tasks": [
+    {
+      "id": "task-1",
+      "description": "Project setup: directory scaffold, Docker Compose (PostgreSQL + Redis), Dockerfile, requirements.txt, .env.example",
+      "files": [
+        "requirements.txt",
+        "docker-compose.yml",
+        "Dockerfile",
+        ".env.example",
+        "agentpulse/app/__init__.py",
+        "agentpulse/app/api/__init__.py",
+        "agentpulse/app/services/__init__.py",
+        "agentpulse/app/models/__init__.py",
+        "agentpulse/app/workers/__init__.py",
+        "agentpulse/tests/__init__.py"
+      ],
+      "test_file": "tests/unit/test_task_1.py",
+      "architecture_file": "architecture/task-1.md"
+    },
+    {
+      "id": "task-2",
+      "description": "Configuration, SQLAlchemy models (Trace, Span, Anomaly, MetricRollup, SLARule, SLAViolation), and PostgreSQL migration with materialized views",
+      "files": [
+        "app/config.py",
+        "app/models/trace.py",
+        "app/models/metric.py",
+        "app/models/anomaly.py",
+        "app/models/sla.py",
+        "migrations/schema.sql"
+      ],
+      "test_file": "tests/unit/test_task_2.py",
+      "architecture_file": "architecture/task-2.md"
+    },
+    {
+      "id": "task-3",
+      "description": "Flask application factory with blueprint registration, SQLAlchemy init, error handlers, and Redis cache layer",
+      "files": [
+        "app/__init__.py",
+        "app/main.py",
+        "app/cache.py"
+      ],
+      "test_file": "tests/unit/test_task_3.py",
+      "architecture_file": "architecture/task-3.md"
+    },
+    {
+      "id": "task-4",
+      "description": "Trace ingestion REST API (POST /api/traces) with OpenTelemetry payload parsing, span deduplication, and recursive CTE hierarchy queries",
+      "files": [
+        "app/api/traces.py",
+        "app/services/trace_ingestion.py"
+      ],
+      "test_file": "tests/unit/test_task_4.py",
+      "architecture_file": "architecture/task-4.md"
+    },
+    {
+      "id": "task-5",
+      "description": "Aggregated metrics API (GET /api/metrics) with materialized view queries, Redis caching, and configurable time windows",
+      "files": [
+        "app/api/metrics.py",
+        "app/services/metrics_aggregator.py"
+      ],
+      "test_file": "tests/unit/test_task_5.py",
+      "architecture_file": "architecture/task-5.md"
+    },
+    {
+      "id": "task-6",
+      "description": "Statistical anomaly detection with Z-score and EWMA analysis, background worker, and anomaly query API",
+      "files": [
+        "app/api/anomalies.py",
+        "app/services/anomaly_detector.py",
+        "app/workers/anomaly_worker.py"
+      ],
+      "test_file": "tests/unit/test_task_6.py",
+      "architecture_file": "architecture/task-6.md"
+    },
+    {
+      "id": "task-7",
+      "description": "SLA rule engine with YAML-based rule CRUD, threshold evaluation, violation deduplication, and webhook dispatch with retry",
+      "files": [
+        "app/api/slas.py",
+        "app/services/sla_engine.py",
+        "app/workers/sla_worker.py"
+      ],
+      "test_file": "tests/unit/test_task_7.py",
+      "architecture_file": "architecture/task-7.md"
+    },
+    {
+      "id": "task-8",
+      "description": "Test generation pipeline: trace interaction extraction, LLM embeddings, cosine-similarity clustering, and pytest code emission",
+      "files": [
+        "app/api/testgen.py",
+        "app/services/testgen_pipeline.py"
+      ],
+      "test_file": "tests/unit/test_task_8.py",
+      "architecture_file": "architecture/task-8.md"
+    },
+    {
+      "id": "task-9",
+      "description": "Prometheus instrumentation (counters, histograms), /metrics endpoint, scrape config, and GitHub Actions CI workflow",
+      "files": [
+        "app/metrics.py",
+        "prometheus.yml",
+        ".github/workflows/test.yml"
+      ],
+      "test_file": "tests/unit/test_task_9.py",
+      "architecture_file": "architecture/task-9.md"
+    },
+    {
+      "id": "task-10",
+      "description": "Pytest test suite (conftest fixtures, tests for all 5 features) and API reference documentation",
+      "files": [
+        "tests/conftest.py",
+        "tests/test_trace_ingestion.py",
+        "tests/test_anomaly_detection.py",
+        "tests/test_metrics_api.py",
+        "tests/test_testgen.py",
+        "tests/test_sla_engine.py",
+        "docs/README.md"
+      ],
+      "test_file": "tests/unit/test_task_10.py",
+      "architecture_file": "architecture/task-10.md"
+    }
+  ]
+}

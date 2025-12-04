@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: agentpulse
+      POSTGRES_USER: agentpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agentpulse}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - agentpulse-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentpulse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    networks:
+      - agentpulse-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_APP: app.main
+      FLASK_ENV: development
+      DATABASE_URL: postgresql://agentpulse:agentpulse@db:5432/agentpulse
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - agentpulse-net
+
+volumes:
+  postgres_data:
+
+networks:
+  agentpulse-net:
+    driver: bridge
